@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشف مورد - مؤسسة الرذاذي</title>
+<style>
+:root{--ink:#111;--grey:#d7d7d7;--border:#555}*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eee;color:var(--ink);font-family:Arial,Tahoma,sans-serif}body{direction:rtl}
+.app{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;padding:16px;align-items:start}
+.editor{background:#fff;border:1px solid #ccc;border-radius:8px;padding:14px;max-height:calc(100vh - 32px);overflow:auto}
+.editor h2{font-size:17px;margin:0 0 12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}.field.wide{grid-column:1/-1}label{font-size:12px;color:#444}
+input{width:100%;min-width:0;border:1px solid #aaa;border-radius:4px;padding:7px;font:14px Arial,Tahoma}
+.items{margin-top:14px}.editrow{display:grid;grid-template-columns:1.2fr .65fr .8fr 30px;gap:4px;margin:6px 0}.editrow input{padding:6px 4px}
+button{border:0;border-radius:4px;padding:9px 11px;font-weight:bold;cursor:pointer;margin:4px 2px 0 0}.primary{background:#222;color:white}.secondary{background:#e5e5e5;color:#111}.remove{background:#fff;border:1px solid #b66;color:#a00;padding:5px}
+.note{font-size:11px;line-height:1.6;color:#555}.preview{display:flex;justify-content:center;min-width:0}
+.receipt{width:80mm;min-width:80mm;max-width:80mm;flex:0 0 80mm;min-height:180mm;background:#fff;padding:3.2mm 2.2mm 5mm;font-size:10px;line-height:1.25;box-shadow:0 2px 12px #0002}
+.shadow{border:1px solid #777;box-shadow:2px 2px 2px #9998;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:1mm}
+.brand{height:10mm;font-size:17px;font-weight:bold;margin:0 2mm 1mm}.blank-brand{height:6mm;width:78%;margin:0 auto 1.5mm}
+.line{display:flex;align-items:center;gap:1mm;margin:1mm 0;min-width:0}.lbl{font-weight:bold;white-space:nowrap}.phones .shadow{height:5.8mm;flex:1;min-width:0}.phones .lbl{font-size:9.5px}
+.ids{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm}.idfield{display:flex;align-items:center;gap:1mm;min-width:0}.idfield .shadow{height:5.8mm;flex:1;min-width:0;font-size:9px}.idfield .lbl{font-size:8.5px}
+.rule{height:1.2mm;background:#111;margin:1.5mm 0}.period{display:grid;grid-template-columns:1fr 7mm 1fr 1.3fr;gap:.5mm;align-items:center;background:#d2d2d2;border:1px solid #999;padding:1mm .7mm;text-align:center;font-weight:bold;font-size:9px;direction:ltr}.period>*{direction:rtl}.period .to{background:#fff;border-inline:1px solid #999}
+.account{display:grid;grid-template-columns:13mm 1fr;gap:1mm;margin-top:1mm;align-items:center;direction:ltr}.account-no{height:8mm;font-size:10px}.account-name{display:flex;align-items:center;gap:1mm;min-width:0;direction:rtl}.account-name .shadow{height:8mm;flex:1;font-size:13px;font-weight:bold}
+.customer-phone{display:flex;align-items:center;gap:1mm;width:calc(70% - 9.8mm);margin-right:auto;margin-left:25mm;margin-top:1mm;direction:rtl}.customer-phone .shadow{height:6mm;flex:1}
+.date-line{display:grid;grid-template-columns:1fr 16mm 1.1fr;gap:1mm;align-items:center;width:52%;margin:1.5mm auto 1.5mm 0;direction:ltr}.date-line>*{direction:rtl}.date-line strong{position:relative;left:-4mm}.date-value{background:#d3d3d3;border:1px solid #999;text-align:center;padding:1.5mm;font-weight:bold}
+table{width:100%;border-collapse:separate;border-spacing:.6mm .7mm;table-layout:fixed;margin-top:1mm}th,td{border:1px solid #777;text-align:center;padding:1.1mm .4mm;overflow-wrap:anywhere}th{background:#d6d6d6;font-weight:bold;font-size:9.5px}td{height:5.5mm;font-size:9.5px}
+th:nth-child(1){width:25%}th:nth-child(2){width:37%}th:nth-child(3){width:16%}th:nth-child(4){width:22%}
+.summary-head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1mm;margin-top:1mm}.summary-head>div{border:1px solid #777;background:#eee;padding:1.2mm .4mm;text-align:center;font-size:9px;font-weight:bold;white-space:nowrap}
+.summary{display:grid;grid-template-columns:1.12fr 1fr;gap:1.5mm;margin-top:1mm;align-items:stretch;direction:ltr}.summary .special,.summary .deductions{direction:rtl}.deductions{display:flex;flex-direction:column;gap:0}
+.dedrow{display:flex;justify-content:space-between;align-items:center;border:1px solid #888;padding:1.25mm 1mm;min-height:6.4mm;font-size:9.5px}.dedrow strong{white-space:nowrap}.dedrow .amount{min-width:15mm;text-align:center}.dedrow.due{border-top:2px solid #111;border-bottom:2px solid #111;font-weight:bold;margin-top:1mm;min-height:8mm}
+.special{border:1px solid #777;padding:2mm 1.5mm;min-height:36mm;display:flex;flex-direction:column;gap:3mm}.special-title{text-align:center;font-weight:bold;font-size:11px}.paid{display:flex;align-items:center;gap:1.2mm;justify-content:center;flex-wrap:wrap;font-weight:bold}.checkbox{width:6mm;height:6mm;border:1.5px solid #111;display:inline-block}
+.permission{display:flex;gap:1mm;align-items:center}.notes{font-weight:bold;margin-top:auto}.notesline{border-bottom:1px dotted #777;height:5mm;margin-top:1mm}.total-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:2mm;font-size:15px;font-weight:bold;direction:rtl}.total-caption{display:flex;align-items:center;gap:1.5mm}.total-bottom .value{letter-spacing:.3px}.qty-bottom{font-size:11px;direction:rtl}
+@media(max-width:760px){.app{grid-template-columns:1fr}.editor{max-height:none}.preview{overflow:auto;justify-content:flex-start}.receipt{flex:0 0 80mm}}
+@page{size:80mm auto;margin:0}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important;width:80mm}.app{display:block;margin:0;padding:0}.editor{display:none!important}.preview{display:block}.receipt{width:80mm!important;min-width:80mm!important;max-width:80mm!important;min-height:0;margin:0;padding:3.2mm 2.2mm 5mm;box-shadow:none!important;overflow:visible}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+</style></head>
+<body><div class="app"><aside class="editor">
+<h2>بيانات كشف المورد</h2><div class="fields">
+<div class="field wide"><label>اسم المؤسسة</label><input id="business_name" value="مؤسسة الرذاذي"></div>
+<div class="field wide"><label>النص في المربع الثاني (اختياري)</label><input id="header_line"></div>
+<div class="field"><label>الجوال الأول</label><input id="phone_1"></div><div class="field"><label>الجوال الثاني</label><input id="phone_2"></div>
+<div class="field"><label>الرقم الضريبي</label><input id="tax_no"></div><div class="field"><label>السجل التجاري</label><input id="cr_no"></div>
+<div class="field"><label>كشف مورد من</label><input id="date_from" type="date"></div><div class="field"><label>إلى</label><input id="date_to" type="date"></div>
+<div class="field wide"><label>حساب المكرم / اسم المورد</label><input id="customer_name" value="عبد الواحد"></div>
+<div class="field"><label>رقم الحساب</label><input id="account_no" value="١٥٢٨"></div><div class="field"><label>جوال المورد</label><input id="customer_phone"></div>
+<div class="field"><label>التاريخ</label><input id="date" type="date"></div><div class="field"><label>نسبة الكمسيون ٪</label><input id="commission_rate" type="number" step=".01" value="10"></div>
+<div class="field"><label>إيجار</label><input id="rent" type="number" step=".01" value="0"></div><div class="field"><label>تنزيل</label><input id="discount" type="number" step=".01" value="12"></div>
+<div class="field"><label>مسحوبات</label><input id="withdrawals" type="number" step=".01" value="0"></div><div class="field wide"><label>إذن صرف</label><input id="permission"></div>
+</div><div class="items"><h2>الأصناف والكميات</h2><div id="editRows"></div><button class="secondary" id="add">＋ إضافة صنف</button></div>
+<div><button class="primary" id="print">طباعة 80mm</button><button class="secondary" id="savePdf">حفظ PDF 80mm</button><button class="secondary" id="saveImage">حفظ صورة</button><button class="secondary" id="shareInvoice">مشاركة</button><button class="secondary" id="save">حفظ بيانات المؤسسة</button><button class="secondary" id="test">تحميل بيانات الصورة</button></div>
+<p class="note">للطباعة على رول بعرض ٨٠ مم، اختر طابعة الإيصالات أو حفظ بصيغة PDF، واجعل الهوامش بلا هوامش إن توفر الخيار.</p>
+</aside><main class="preview"><section class="receipt" id="receipt">
+<div class="shadow brand" data-field="business_name">مؤسسة الرذاذي</div><div class="shadow blank-brand" data-field="header_line"></div>
+<div class="line phones"><span class="lbl">جوال :</span><div class="shadow" data-field="phone_1"></div><div class="shadow" data-field="phone_2"></div></div>
+<div class="ids"><div class="idfield"><span class="lbl">رقم ضريبي :</span><div class="shadow" data-field="tax_no"></div></div><div class="idfield"><span class="lbl">سجل تجاري :</span><div class="shadow" data-field="cr_no"></div></div></div>
+<div class="rule"></div><div class="period"><span data-field="date_from"></span><span class="to">إلى</span><span data-field="date_to"></span><span>كشف مورد من</span></div>
+<div class="account"><div class="shadow account-no" data-field="account_no">١٥٢٨</div><div class="account-name"><span class="lbl">حساب المكرم /</span><div class="shadow" data-field="customer_name">عبد الواحد</div></div></div>
+<div class="customer-phone"><span class="lbl">جوال /</span><div class="shadow" data-field="customer_phone"></div></div>
+<div class="date-line"><div class="date-value" data-field="date"></div><strong>التاريخ</strong><span></span></div>
+<table><thead><tr><th>المجموع</th><th>الصنف</th><th>العدد</th><th>سعر الوارد</th></tr></thead><tbody id="printRows"></tbody></table>
+<div class="summary-head"><div>اجمالي : <span id="grossTop">٠٫٠٠</span></div><div>إيجار : <span id="rentTop">٠٫٠٠</span></div><div>إجمالي الكمية : <span id="qtyTop">٠</span></div></div>
+<div class="summary"><div class="special"><div class="special-title">خاص بالمؤسسة :</div><div class="paid"><span>سدد :</span><span class="checkbox"></span><span class="permission">إذن صرف : <span data-field="permission"></span></span></div><div class="notes">ملاحظات :<div class="notesline"></div></div></div>
+<div class="deductions"><div class="dedrow"><strong>كمسيون :</strong><span class="amount" id="commissionOut"></span></div><div class="dedrow"><strong>تنزيل :</strong><span class="amount" id="discountOut"></span></div><div class="dedrow"><strong>مسحوبات :</strong><span class="amount" id="withdrawalsOut"></span></div><div class="dedrow due"><strong>مستحق :</strong><span class="amount" id="dueOut"></span></div></div></div>
+<div class="total-bottom"><div class="total-caption"><span>الإجمالي :</span><span class="value" id="netOut"></span></div><span class="qty-bottom" id="qtyBottom"></span></div>
+</section></main></div><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script>
+const $=id=>document.getElementById(id);
+const arabic=s=>String(s??'').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]).replace(/,/g,'٬').replace(/\./g,'٫');
+const money=n=>arabic((Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
+const fmt=n=>arabic((Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2}));
+const fields=['business_name','header_line','phone_1','phone_2','tax_no','cr_no','date_from','date_to','customer_name','account_no','customer_phone','date','permission'];let items=[];
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function drawEditors(){$('editRows').innerHTML='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='editrow';row.innerHTML=`<input placeholder="الصنف" value="${esc(it.name)}"><input type="number" min="0" step="any" placeholder="العدد" value="${esc(it.qty)}"><input type="number" min="0" step="any" placeholder="السعر" value="${esc(it.price)}"><button class="remove" type="button">×</button>`;const ins=row.querySelectorAll('input');ins.forEach((el,j)=>el.addEventListener('input',()=>{items[i][['name','qty','price'][j]]=el.value;render()}));row.querySelector('button').onclick=()=>{items.splice(i,1);drawEditors();render()};$('editRows').appendChild(row)})}
+function render(){fields.forEach(id=>document.querySelectorAll(`[data-field="${id}"]`).forEach(el=>{const value=$(id).value;el.textContent=id.startsWith('date')&&value?arabic(value.split('-').reverse().join('/')):arabic(value)}));let gross=0,qty=0;$('printRows').innerHTML='';items.forEach(it=>{const q=Number(it.qty)||0,p=Number(it.price)||0,total=q*p;gross+=total;qty+=q;const tr=document.createElement('tr');[money(total),arabic(it.name),fmt(q),money(p)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('printRows').appendChild(tr)});const commission=gross*(Number($('commission_rate').value)||0)/100;const rent=Number($('rent').value)||0,discount=Number($('discount').value)||0,withdrawals=Number($('withdrawals').value)||0;const due=gross-commission-rent-discount-withdrawals;$('grossTop').textContent=money(gross);$('rentTop').textContent=money(rent);$('qtyTop').textContent=fmt(qty);$('commissionOut').textContent=money(commission);$('discountOut').textContent=money(discount);$('withdrawalsOut').textContent=money(withdrawals);$('dueOut').textContent=money(due);$('netOut').textContent=money(due);$('qtyBottom').textContent=fmt(qty)}
+fields.concat(['commission_rate','rent','discount','withdrawals']).forEach(id=>$(id).addEventListener('input',render));
+$('add').onclick=()=>{items.push({name:'',qty:'',price:''});drawEditors();render()};$('print').onclick=()=>window.print();
+const renderInvoiceCanvas=async()=>{if(!window.html2canvas)throw new Error('لم يتم تحميل أداة الصورة بعد');render();return html2canvas($('receipt'),{scale:3,backgroundColor:'#fff',useCORS:true,logging:false})};
+const downloadBlob=(blob,name)=>{const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;document.body.appendChild(link);link.click();setTimeout(()=>{URL.revokeObjectURL(link.href);link.remove()},1000)};
+const canvasBlob=canvas=>new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+const makePdfBlob=async()=>{if(!window.jspdf?.jsPDF)throw new Error('لم يتم تحميل أداة PDF بعد');const canvas=await renderInvoiceCanvas();const height=80*canvas.height/canvas.width;const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[80,height]});pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,80,height);return pdf.output('blob')};
+$('saveImage').onclick=async()=>{try{const blob=await canvasBlob(await renderInvoiceCanvas());downloadBlob(blob,'invoice-80mm.png')}catch(error){alert('تعذر حفظ الصورة. افتح الصفحة مع اتصال بالإنترنت ثم حاول مرة أخرى.')}};
+$('savePdf').onclick=async()=>{try{downloadBlob(await makePdfBlob(),'invoice-80mm.pdf')}catch(error){window.print()}};
+$('shareInvoice').onclick=async()=>{try{const blob=await makePdfBlob();const file=new File([blob],'invoice-80mm.pdf',{type:'application/pdf'});if(navigator.canShare?.({files:[file]})){await navigator.share({title:'فاتورة 80mm',files:[file]})}else{downloadBlob(blob,'invoice-80mm.pdf');alert('المشاركة غير مدعومة في هذا المتصفح، تم تنزيل ملف PDF بدلًا من ذلك.')}}catch(error){if(error.name!=='AbortError')alert('تعذرت المشاركة. استخدم حفظ PDF أو الطباعة.')}};
+$('save').onclick=()=>{let data={};fields.concat(['commission_rate','rent','discount','withdrawals']).forEach(id=>data[id]=$(id).value);localStorage.setItem('supplier80mm',JSON.stringify(data));alert('تم حفظ بيانات المؤسسة بنجاح')};
+$('test').onclick=()=>{items=[['دبا',14,30],['خيار',15,74],['خيار',2,35],['حبش',4,33],['فاصليه',11,15],['كوسه',2,30],['كوسه',8,55]].map(([name,qty,price])=>({name,qty:String(qty),price:String(price)}));$('discount').value=12;$('commission_rate').value=10;$('rent').value=0;$('withdrawals').value=0;drawEditors();render()};
+try{const d=JSON.parse(localStorage.getItem('supplier80mm')||'null');if(d)Object.entries(d).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}
+const today=new Date().toISOString().slice(0,10);if(!$('date').value)$('date').value=today;if(!$('date_to').value)$('date_to').value=today;if(!$('date_from').value)$('date_from').value=today;
+$('test').click();
+</script></body></html>
+

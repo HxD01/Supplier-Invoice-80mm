@@ -1,0 +1,32 @@
+{
+  "name": "supplier-invoice-80mm",
+  "version": "1.0.0",
+  "description": "Modern Windows desktop app for an Arabic 80mm supplier invoice",
+  "productName": "Invoice Desk",
+  "main": "electron-main.cjs",
+  "author": "HxD01",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "com.hxd01.invoicedesk80mm",
+    "productName": "Invoice Desk",
+    "artifactName": "Invoice-Desk-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "artifactName": "Invoice-Desk-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Invoice-Desk-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  }
+}
+

@@ -30,9 +30,6 @@
   "devDependencies": {
     "electron": "latest",
     "electron-builder": "latest"
-  },
-  "dependencies": {
-    "qrcode": "^1.5.4"
   }
 }
 

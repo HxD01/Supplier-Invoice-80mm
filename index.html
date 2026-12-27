@@ -34,7 +34,7 @@ th:nth-child(1){width:25%}th:nth-child(2){width:37%}th:nth-child(3){width:16%}th
 .permission{display:flex;gap:1mm;align-items:center}.notes{font-weight:bold;margin-top:auto}.notesline{border-bottom:1px dotted #777;height:5mm;margin-top:1mm}.total-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:2mm;font-size:15px;font-weight:bold;direction:rtl}.total-caption{display:flex;align-items:center;gap:1.5mm}.total-bottom .value{letter-spacing:.3px}.qty-bottom{font-size:11px;direction:rtl}
 @media(max-width:900px){.app{grid-template-columns:1fr;padding:16px}.editor{position:static;max-height:none}.preview{min-height:auto;padding:18px}}
 @media(max-width:760px){.app{grid-template-columns:1fr}.preview{overflow:auto;justify-content:flex-start}.receipt{flex:0 0 80mm}}
-.whatsapp-hint{font-size:10px;color:#15803d;margin:6px 2px 0}.qr-area{display:none;align-items:center;justify-content:center;gap:2mm;margin-top:2mm;padding-top:1.5mm;border-top:1px dashed #999;font-size:8px;font-weight:bold}.qr-area.has-qr{display:flex}.qr-area img{width:17mm;height:17mm;image-rendering:auto}
+.whatsapp-hint{font-size:10px;color:#15803d;margin:6px 2px 0}
 @page{size:80mm auto;margin:0}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important;width:80mm}.app{display:block;margin:0;padding:0}.editor{display:none!important}.preview{display:block}.receipt{width:80mm!important;min-width:80mm!important;max-width:80mm!important;min-height:0;margin:0;padding:3.2mm 2.2mm 5mm;box-shadow:none!important;overflow:visible}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
 </style></head>
 <body><div class="app"><aside class="editor">
@@ -46,13 +46,13 @@ th:nth-child(1){width:25%}th:nth-child(2){width:37%}th:nth-child(3){width:16%}th
 <div class="field"><label>كشف مورد من</label><input id="date_from" type="date"></div><div class="field"><label>إلى</label><input id="date_to" type="date"></div>
 <div class="field wide"><label>حساب المكرم / اسم المورد</label><input id="customer_name" value="عبد الواحد"></div>
 <div class="field"><label>رقم الحساب</label><input id="account_no" value="١٥٢٨"></div><div class="field"><label>جوال المورد</label><input id="customer_phone"></div>
-<div class="field wide"><label>رقم واتساب QR (مع مفتاح الدولة)</label><input id="whatsapp_no" inputmode="tel" placeholder="9665xxxxxxxx"></div>
+<div class="field wide"><label>رقم واتساب المستلم (مع مفتاح الدولة)</label><input id="whatsapp_no" inputmode="tel" placeholder="9665xxxxxxxx"></div>
 <div class="field"><label>التاريخ</label><input id="date" type="date"></div><div class="field"><label>نسبة الكمسيون ٪</label><input id="commission_rate" type="number" step=".01" value="10"></div>
 <div class="field"><label>إيجار</label><input id="rent" type="number" step=".01" value="0"></div><div class="field"><label>تنزيل</label><input id="discount" type="number" step=".01" value="12"></div>
 <div class="field"><label>مسحوبات</label><input id="withdrawals" type="number" step=".01" value="0"></div><div class="field wide"><label>إذن صرف</label><input id="permission"></div>
 </div><div class="items"><h2>الأصناف والكميات</h2><div id="editRows"></div><button class="secondary" id="add">＋ إضافة صنف</button></div>
-<div><button class="primary" id="print">طباعة 80mm</button><button class="secondary" id="savePdf">حفظ PDF 80mm</button><button class="secondary" id="saveImage">حفظ صورة</button><button class="secondary" id="shareInvoice">مشاركة</button><button class="secondary" id="shareWhatsApp">واتساب</button><button class="secondary" id="save">حفظ بيانات المؤسسة</button><button class="secondary" id="test">تحميل بيانات الصورة</button></div>
-<p class="whatsapp-hint">أدخل الرقم مع مفتاح الدولة ليظهر QR ويُفتح واتساب برسالة جاهزة.</p>
+<div><button class="primary" id="print">طباعة 80mm</button><button class="secondary" id="savePdf">حفظ PDF 80mm</button><button class="secondary" id="saveImage">حفظ صورة</button><button class="secondary" id="shareInvoice">مشاركة</button><button class="secondary" id="connectWhatsApp">ربط واتساب QR</button><button class="secondary" id="shareWhatsApp">واتساب</button><button class="secondary" id="save">حفظ بيانات المؤسسة</button><button class="secondary" id="test">تحميل بيانات الصورة</button></div>
+<p class="whatsapp-hint">اضغط «ربط واتساب QR» ثم امسح الرمز من هاتفك. بعدها افتح المحادثة بزر واتساب.</p>
 <p class="note">للطباعة على رول بعرض ٨٠ مم، اختر طابعة الإيصالات أو حفظ بصيغة PDF، واجعل الهوامش بلا هوامش إن توفر الخيار.</p>
 </aside><main class="preview"><section class="receipt" id="receipt">
 <div class="shadow brand" data-field="business_name">مؤسسة الرذاذي</div><div class="shadow blank-brand" data-field="header_line"></div>
@@ -67,7 +67,6 @@ th:nth-child(1){width:25%}th:nth-child(2){width:37%}th:nth-child(3){width:16%}th
 <div class="summary"><div class="special"><div class="special-title">خاص بالمؤسسة :</div><div class="paid"><span>سدد :</span><span class="checkbox"></span><span class="permission">إذن صرف : <span data-field="permission"></span></span></div><div class="notes">ملاحظات :<div class="notesline"></div></div></div>
 <div class="deductions"><div class="dedrow"><strong>كمسيون :</strong><span class="amount" id="commissionOut"></span></div><div class="dedrow"><strong>تنزيل :</strong><span class="amount" id="discountOut"></span></div><div class="dedrow"><strong>مسحوبات :</strong><span class="amount" id="withdrawalsOut"></span></div><div class="dedrow due"><strong>مستحق :</strong><span class="amount" id="dueOut"></span></div></div></div>
 <div class="total-bottom"><div class="total-caption"><span>الإجمالي :</span><span class="value" id="netOut"></span></div><span class="qty-bottom" id="qtyBottom"></span></div>
-<div class="qr-area" id="qrArea"><img id="whatsappQr" alt="QR WhatsApp"><span>تواصل عبر واتساب</span></div>
 </section></main></div><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script>
 const $=id=>document.getElementById(id);
 const arabic=s=>String(s??'').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]).replace(/,/g,'٬').replace(/\./g,'٫');
@@ -82,9 +81,7 @@ function render(){fields.forEach(id=>document.querySelectorAll(`[data-field="${i
 const whatsappNumber=()=>String($('whatsapp_no').value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
 const whatsappUrl=()=>{const number=whatsappNumber();return number?`https://wa.me/${number}`:''};
 const whatsappMessage=()=>`السلام عليكم، كشف مورد من ${$('business_name').value||'المؤسسة'}\nاسم المورد: ${$('customer_name').value||''}\nالإجمالي: ${$('netOut').textContent}\nالتاريخ: ${$('date').value||''}`;
-const updateWhatsAppQr=async()=>{const url=whatsappUrl();const area=$('qrArea');const img=$('whatsappQr');if(!url){area.classList.remove('has-qr');img.removeAttribute('src');return}try{img.src=window.electronAPI?.makeQr?await window.electronAPI.makeQr(url):`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}`;img.onload=()=>area.classList.add('has-qr');img.onerror=()=>area.classList.remove('has-qr')}catch(error){area.classList.remove('has-qr')}};
 editableFields.forEach(id=>$(id).addEventListener('input',()=>{render();autoSave()}));
-$('whatsapp_no').addEventListener('input',()=>{updateWhatsAppQr();autoSave()});
  $('add').onclick=()=>{items.push({name:'',qty:'',price:''});drawEditors();render();autoSave()};$('print').onclick=()=>window.electronAPI?.print?window.electronAPI.print():window.print();
 const renderInvoiceCanvas=async()=>{if(!window.html2canvas)throw new Error('لم يتم تحميل أداة الصورة بعد');render();return html2canvas($('receipt'),{scale:3,backgroundColor:'#fff',useCORS:true,logging:false})};
 const downloadBlob=(blob,name)=>{const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;document.body.appendChild(link);link.click();setTimeout(()=>{URL.revokeObjectURL(link.href);link.remove()},1000)};
@@ -93,11 +90,12 @@ const makePdfBlob=async()=>{if(!window.jspdf?.jsPDF)throw new Error('لم يتم
  $('saveImage').onclick=async()=>{try{if(window.electronAPI?.saveImage){await window.electronAPI.saveImage();return}const blob=await canvasBlob(await renderInvoiceCanvas());downloadBlob(blob,'invoice-80mm.png')}catch(error){alert('تعذر حفظ الصورة. افتح الصفحة مع اتصال بالإنترنت ثم حاول مرة أخرى.')}};
  $('savePdf').onclick=async()=>{try{if(window.electronAPI?.savePdf){await window.electronAPI.savePdf();return}downloadBlob(await makePdfBlob(),'invoice-80mm.pdf')}catch(error){window.print()}};
 $('shareInvoice').onclick=async()=>{try{const blob=await makePdfBlob();const file=new File([blob],'invoice-80mm.pdf',{type:'application/pdf'});if(navigator.canShare?.({files:[file]})){await navigator.share({title:'فاتورة 80mm',files:[file]})}else{downloadBlob(blob,'invoice-80mm.pdf');alert('المشاركة غير مدعومة في هذا المتصفح، تم تنزيل ملف PDF بدلًا من ذلك.')}}catch(error){if(error.name!=='AbortError')alert('تعذرت المشاركة. استخدم حفظ PDF أو الطباعة.')}};
-$('shareWhatsApp').onclick=()=>{const url=whatsappUrl();if(!url){alert('أدخل رقم واتساب مع مفتاح الدولة أولاً، مثال: 9665xxxxxxxx');$('whatsapp_no').focus();return}const target=`${url}?text=${encodeURIComponent(whatsappMessage())}`;if(window.electronAPI?.openWhatsApp)window.electronAPI.openWhatsApp(target);else window.open(target,'_blank','noopener,noreferrer')};
+$('connectWhatsApp').onclick=()=>{if(window.electronAPI?.connectWhatsApp)window.electronAPI.connectWhatsApp();else window.open('https://web.whatsapp.com','_blank','noopener,noreferrer')};
+$('shareWhatsApp').onclick=()=>{const url=whatsappUrl();if(!url){alert('أدخل رقم واتساب المستلم مع مفتاح الدولة أولاً، مثال: 9665xxxxxxxx');$('whatsapp_no').focus();return}const target=`https://web.whatsapp.com/send?phone=${whatsappNumber()}&text=${encodeURIComponent(whatsappMessage())}`;if(window.electronAPI?.openWhatsAppChat)window.electronAPI.openWhatsAppChat(target);else window.open(target,'_blank','noopener,noreferrer')};
 $('save').onclick=()=>{autoSave();alert('تم حفظ بيانات المؤسسة بنجاح')};
 $('test').onclick=()=>{items=sampleItems();$('discount').value=12;$('commission_rate').value=10;$('rent').value=0;$('withdrawals').value=0;drawEditors();render();autoSave()};
 let stored=null;try{stored=JSON.parse(localStorage.getItem('supplier80mm')||'null');if(stored)Object.entries(stored).forEach(([k,v])=>{if($(k))$(k).value=v});if(stored&&Array.isArray(stored.items))items=stored.items;else if(stored)items=sampleItems()}catch(e){}
 const today=new Date().toISOString().slice(0,10);if(!$('date').value)$('date').value=today;if(!$('date_to').value)$('date_to').value=today;if(!$('date_from').value)$('date_from').value=today;
-if(!stored){$('test').click()}else{drawEditors();render();autoSave()}updateWhatsAppQr()
+if(!stored){$('test').click()}else{drawEditors();render();autoSave()}
 </script></body></html>
 

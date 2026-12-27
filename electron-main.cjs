@@ -1,9 +1,9 @@
 const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
-const QRCode = require('qrcode');
 
 let mainWindow;
+let whatsappWindow;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -34,6 +34,32 @@ function defaultFilePath(name) {
   return path.join(app.getPath('documents'), name);
 }
 
+function openWhatsAppWindow(url = 'https://web.whatsapp.com') {
+  if (whatsappWindow && !whatsappWindow.isDestroyed()) {
+    whatsappWindow.loadURL(url);
+    whatsappWindow.show();
+    return true;
+  }
+
+  whatsappWindow = new BrowserWindow({
+    width: 1220,
+    height: 820,
+    minWidth: 900,
+    minHeight: 650,
+    title: 'WhatsApp Web',
+    backgroundColor: '#f0f2f5',
+    webPreferences: {
+      partition: 'persist:whatsapp',
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+  whatsappWindow.on('closed', () => { whatsappWindow = null; });
+  whatsappWindow.loadURL(url);
+  return true;
+}
+
 ipcMain.handle('print-invoice', async () => new Promise((resolve) => {
   mainWindow.webContents.print({
     silent: false,
@@ -42,15 +68,16 @@ ipcMain.handle('print-invoice', async () => new Promise((resolve) => {
   }, (success) => resolve(success));
 }));
 
-ipcMain.handle('open-whatsapp', async (_event, url) => {
-  if (typeof url !== 'string' || !/^https:\/\/wa\.me\//.test(url)) return false;
-  await shell.openExternal(url);
-  return true;
-});
+ipcMain.handle('connect-whatsapp', async () => openWhatsAppWindow());
 
-ipcMain.handle('make-qr', async (_event, url) => {
-  if (typeof url !== 'string' || !/^https:\/\/wa\.me\//.test(url)) return '';
-  return QRCode.toDataURL(url, { width: 160, margin: 0 });
+ipcMain.handle('open-whatsapp-chat', async (_event, url) => {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' || parsed.hostname !== 'web.whatsapp.com' || parsed.pathname !== '/send') return false;
+    return openWhatsAppWindow(url);
+  } catch {
+    return false;
+  }
 });
 
 ipcMain.handle('save-pdf', async () => {

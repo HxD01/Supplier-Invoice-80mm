@@ -15,7 +15,10 @@
     "productName": "Invoice Desk",
     "artifactName": "Invoice-Desk-${version}-${os}-${arch}.${ext}",
     "win": {
-      "target": ["nsis", "portable"]
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "nsis": {
       "artifactName": "Invoice-Desk-Setup-${version}.${ext}"
@@ -27,6 +30,9 @@
   "devDependencies": {
     "electron": "latest",
     "electron-builder": "latest"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
   }
 }
 

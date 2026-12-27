@@ -1,6 +1,7 @@
 const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
+const QRCode = require('qrcode');
 
 let mainWindow;
 
@@ -40,6 +41,17 @@ ipcMain.handle('print-invoice', async () => new Promise((resolve) => {
     margins: { marginType: 'none' },
   }, (success) => resolve(success));
 }));
+
+ipcMain.handle('open-whatsapp', async (_event, url) => {
+  if (typeof url !== 'string' || !/^https:\/\/wa\.me\//.test(url)) return false;
+  await shell.openExternal(url);
+  return true;
+});
+
+ipcMain.handle('make-qr', async (_event, url) => {
+  if (typeof url !== 'string' || !/^https:\/\/wa\.me\//.test(url)) return '';
+  return QRCode.toDataURL(url, { width: 160, margin: 0 });
+});
 
 ipcMain.handle('save-pdf', async () => {
   const result = await dialog.showSaveDialog(mainWindow, {

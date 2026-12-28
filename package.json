@@ -1,6 +1,6 @@
 {
   "name": "supplier-invoice-80mm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modern Windows desktop app for an Arabic 80mm supplier invoice",
   "productName": "Invoice Desk",
   "main": "electron-main.cjs",
